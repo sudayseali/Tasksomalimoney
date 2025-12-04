@@ -1,0 +1,1831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EarnApp 2026 | AI-Powered Task Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'cyber-blue': '#00d4ff',
+                        'neon-purple': '#9d4edd',
+                        'matrix-green': '#00ff88',
+                        'hologram-pink': '#ff2a6d',
+                        'quantum-black': '#0a0e17',
+                        'void-gray': '#1a1f2e',
+                        'cyber-surface': '#0f1529',
+                        'ai-gradient-start': '#667eea',
+                        'ai-gradient-end': '#764ba2',
+                    },
+                    fontFamily: {
+                        'outfit': ['Outfit', 'system-ui', 'sans-serif'],
+                        'orbitron': ['Orbitron', 'monospace'],
+                    },
+                    animation: {
+                        'cyber-pulse': 'cyberPulse 2s infinite',
+                        'neon-glow': 'neonGlow 1.5s ease-in-out infinite',
+                        'hologram-scan': 'hologramScan 3s linear infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'gradient-shift': 'gradientShift 3s ease infinite',
+                        'matrix-rain': 'matrixRain 20s linear infinite',
+                    },
+                    backgroundImage: {
+                        'cyber-grid': 'linear-gradient(rgba(0, 212, 255, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 212, 255, 0.1) 1px, transparent 1px)',
+                        'quantum-gradient': 'radial-gradient(circle at 20% 50%, rgba(157, 78, 221, 0.15) 0%, transparent 50%), radial-gradient(circle at 80% 20%, rgba(0, 212, 255, 0.15) 0%, transparent 50%)',
+                        'ai-gradient': 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+                        'cyber-gradient': 'linear-gradient(45deg, #00d4ff, #9d4edd, #ff2a6d)',
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&display=swap');
+        
+        * {
+            font-family: 'Outfit', system-ui, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            background-color: #0a0e17;
+            color: #ffffff;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(157, 78, 221, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(0, 212, 255, 0.15) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        /* Cyber Grid Background */
+        .cyber-bg {
+            background-image: 
+                linear-gradient(rgba(0, 212, 255, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 212, 255, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+        
+        /* Animations */
+        @keyframes cyberPulse {
+            0%, 100% { box-shadow: 0 0 20px rgba(0, 212, 255, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(0, 212, 255, 0.6); }
+        }
+        
+        @keyframes neonGlow {
+            0%, 100% { filter: drop-shadow(0 0 10px rgba(157, 78, 221, 0.7)); }
+            50% { filter: drop-shadow(0 0 20px rgba(157, 78, 221, 1)); }
+        }
+        
+        @keyframes hologramScan {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        @keyframes matrixRain {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 0% 100%; }
+        }
+        
+        /* Custom Scrollbar */
+        .cyber-scrollbar::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .cyber-scrollbar::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 4px;
+        }
+        
+        .cyber-scrollbar::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #00d4ff, #9d4edd);
+            border-radius: 4px;
+        }
+        
+        /* Cyber Glass Effect */
+        .cyber-glass {
+            background: rgba(15, 21, 41, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        
+        .cyber-glass-light {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Cyber Button Styles */
+        .cyber-btn {
+            background: linear-gradient(45deg, #00d4ff, #9d4edd);
+            border: none;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cyber-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+        
+        .cyber-btn:hover::before {
+            left: 100%;
+        }
+        
+        .cyber-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.4);
+        }
+        
+        /* Holographic Card */
+        .hologram-card {
+            background: rgba(15, 21, 41, 0.9);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hologram-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #00d4ff, #9d4edd, #ff2a6d);
+        }
+        
+        /* Cyber Input */
+        .cyber-input {
+            background: rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            border-radius: 12px;
+            color: white;
+            padding: 14px 16px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+        
+        .cyber-input:focus {
+            outline: none;
+            border-color: #00d4ff;
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+        }
+        
+        /* Neon Text */
+        .neon-text {
+            text-shadow: 0 0 10px rgba(157, 78, 221, 0.7),
+                         0 0 20px rgba(157, 78, 221, 0.5),
+                         0 0 30px rgba(157, 78, 221, 0.3);
+        }
+        
+        /* Matrix Effect */
+        .matrix-bg {
+            background: linear-gradient(180deg, rgba(0, 255, 136, 0.1) 0%, transparent 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .matrix-bg::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%2300ff88' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.3;
+        }
+        
+        /* AI Assistant Bubble */
+        .ai-bubble {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .ai-bubble::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: gradient-shift 6s linear infinite;
+        }
+        
+        /* Safe area for mobile */
+        .pb-safe {
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+        
+        /* Custom utilities */
+        .line-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .text-gradient {
+            background: linear-gradient(45deg, #00d4ff, #9d4edd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .text-matrix {
+            color: #00ff88;
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+        }
+        
+        .border-cyber {
+            border-image: linear-gradient(45deg, #00d4ff, #9d4edd) 1;
+        }
+        
+        /* Loading Animation */
+        .cyber-loader {
+            width: 80px;
+            height: 80px;
+            border: 4px solid transparent;
+            border-top: 4px solid #00d4ff;
+            border-right: 4px solid #9d4edd;
+            border-bottom: 4px solid #ff2a6d;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="relative">
+    <!-- Cyber Grid Background -->
+    <div class="fixed inset-0 cyber-bg opacity-30 z-0"></div>
+    
+    <!-- Animated Background Elements -->
+    <div class="fixed inset-0 overflow-hidden z-0">
+        <div class="absolute top-1/4 left-1/4 w-64 h-64 bg-gradient-to-r from-cyan-500/10 to-purple-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-gradient-to-r from-pink-500/10 to-blue-500/10 rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-quantum-black transition-opacity duration-500">
+        <div class="relative mb-8">
+            <div class="cyber-loader"></div>
+            <div class="absolute inset-0 flex items-center justify-center">
+                <div class="w-16 h-16 bg-gradient-to-r from-cyber-blue to-neon-purple rounded-full flex items-center justify-center">
+                    <i class="fas fa-bolt text-2xl text-white"></i>
+                </div>
+            </div>
+        </div>
+        <h2 class="text-4xl font-bold mb-3 text-white font-orbitron tracking-wider">EarnApp<span class="text-gradient"> 2026</span></h2>
+        <p class="text-gray-400 mb-6">Initializing quantum interface...</p>
+        <div class="w-64 h-1 bg-void-gray rounded-full overflow-hidden">
+            <div class="h-full bg-gradient-to-r from-cyber-blue via-neon-purple to-hologram-pink rounded-full animate-gradient-shift"></div>
+        </div>
+        <div class="absolute bottom-10 text-xs text-gray-500">
+            <span class="text-matrix">SYSTEM READY</span> | v2.0.26
+        </div>
+    </div>
+
+    <!-- App Container -->
+    <div id="appContainer" class="hidden relative z-10">
+        <!-- Floating AI Assistant -->
+        <div class="fixed bottom-28 right-5 z-40">
+            <div class="ai-bubble p-4 shadow-2xl cursor-pointer transform transition-transform hover:scale-110 animate-float">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center">
+                        <i class="fas fa-robot text-ai-gradient-start text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-semibold text-white">AI Assistant</p>
+                        <p class="text-xs text-white/80">Ready to help</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Header -->
+        <header class="sticky top-0 z-30 px-5 py-4 cyber-glass border-b border-cyber-blue/20">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="relative">
+                        <div class="w-12 h-12 bg-gradient-to-r from-cyber-blue to-neon-purple rounded-xl flex items-center justify-center shadow-lg animate-cyber-pulse">
+                            <i class="fas fa-coins text-xl text-white"></i>
+                        </div>
+                        <div class="absolute -top-1 -right-1 w-4 h-4 bg-matrix-green rounded-full border-2 border-quantum-black"></div>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-black text-white font-orbitron tracking-tight">EarnApp<span class="text-gradient"> 2026</span></h1>
+                        <p class="text-xs text-cyber-blue font-medium">AI-Powered Task Platform</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="hidden md:block text-right">
+                        <div class="text-xs text-gray-400 font-medium uppercase tracking-wider font-orbitron">BALANCE</div>
+                        <div class="text-lg font-black text-white font-orbitron">$<span id="currentBalance">12.75</span></div>
+                    </div>
+                    <div class="relative group">
+                        <div class="w-10 h-10 rounded-full bg-cyber-surface border border-cyber-blue/30 flex items-center justify-center cursor-pointer hover:border-cyber-blue transition-colors">
+                            <i class="fas fa-user text-cyber-blue"></i>
+                        </div>
+                        <div class="absolute -top-1 -right-1 w-5 h-5 bg-hologram-pink rounded-full border-2 border-quantum-black flex items-center justify-center text-xs font-bold">
+                            3
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main id="mainContent" class="p-5 pb-28 max-w-6xl mx-auto">
+            <!-- Home Tab Content -->
+            <div id="homeTab" class="space-y-6">
+                <!-- Welcome Section -->
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h2 class="text-2xl font-bold text-white">Welcome back, <span class="text-gradient">Ahmed</span> 👋</h2>
+                        <p class="text-gray-400 text-sm font-orbitron" id="currentDate">SYSTEM DATE: 2026-01-15</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs px-3 py-1 bg-matrix-green/20 text-matrix-green rounded-full font-medium">
+                            <i class="fas fa-bolt mr-1"></i>ACTIVE
+                        </span>
+                        <span class="text-xs px-3 py-1 bg-cyber-blue/20 text-cyber-blue rounded-full font-medium">
+                            LEVEL 5
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Quantum Stats Dashboard -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="hologram-card p-5">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <div class="text-gray-400 text-sm font-medium mb-1">QUANTUM BALANCE</div>
+                                <div class="text-3xl font-black text-white font-orbitron">$<span id="availableBalance">12.75</span></div>
+                            </div>
+                            <div class="w-12 h-12 rounded-full bg-gradient-to-r from-cyber-blue/20 to-neon-purple/20 flex items-center justify-center">
+                                <i class="fas fa-wallet text-cyber-blue text-xl"></i>
+                            </div>
+                        </div>
+                        <button class="w-full cyber-btn">
+                            <i class="fas fa-qrcode mr-2"></i>Quick Deposit
+                        </button>
+                    </div>
+                    
+                    <div class="hologram-card p-5">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <div class="text-gray-400 text-sm font-medium mb-1">TOTAL EARNED</div>
+                                <div class="text-3xl font-black text-matrix-green font-orbitron">$<span id="totalEarned">25.50</span></div>
+                            </div>
+                            <div class="w-12 h-12 rounded-full bg-gradient-to-r from-matrix-green/20 to-cyan-500/20 flex items-center justify-center">
+                                <i class="fas fa-chart-line text-matrix-green text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="text-xs text-gray-500">+12.5% this month</div>
+                    </div>
+                    
+                    <div class="hologram-card p-5">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <div class="text-gray-400 text-sm font-medium mb-1">PENDING</div>
+                                <div class="text-3xl font-black text-hologram-pink font-orbitron">$<span id="pendingBalance">3.25</span></div>
+                            </div>
+                            <div class="w-12 h-12 rounded-full bg-gradient-to-r from-hologram-pink/20 to-purple-500/20 flex items-center justify-center">
+                                <i class="fas fa-clock text-hologram-pink text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="text-xs text-gray-500">Under AI review</div>
+                    </div>
+                </div>
+
+                <!-- AI Task Predictor -->
+                <div class="hologram-card p-5">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-r from-ai-gradient-start to-ai-gradient-end flex items-center justify-center">
+                                <i class="fas fa-brain text-white"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-white">AI Task Predictor</h3>
+                                <p class="text-xs text-gray-400">Recommended tasks based on your activity</p>
+                            </div>
+                        </div>
+                        <div class="text-xs px-3 py-1 bg-cyber-blue/20 text-cyber-blue rounded-full">
+                            92% Accuracy
+                        </div>
+                    </div>
+                    <div class="space-y-3" id="aiRecommendations">
+                        <!-- AI recommendations will be inserted here -->
+                    </div>
+                </div>
+
+                <!-- Featured Tasks -->
+                <div>
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-lg font-bold text-white">Featured Missions</h3>
+                        <button onclick="switchTab('tasks')" class="text-sm text-cyber-blue font-medium hover:text-cyber-blue/80 transition-colors flex items-center gap-1">
+                            <span>View Quantum Board</span>
+                            <i class="fas fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="featuredTasks">
+                        <!-- Featured tasks will be inserted here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tasks Tab Content -->
+            <div id="tasksTab" class="hidden space-y-6">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h2 class="text-2xl font-bold text-white">Quantum Task Board</h2>
+                        <p class="text-gray-400 text-sm">Select and complete missions to earn rewards</p>
+                    </div>
+                    <div class="text-sm text-gray-400 font-orbitron" id="tasksCount">6 ACTIVE MISSIONS</div>
+                </div>
+                
+                <!-- Category Filter - Cyber Style -->
+                <div class="flex space-x-3 overflow-x-auto pb-3 -mx-5 px-5 scrollbar-hide">
+                    <button class="filter-category flex items-center gap-2 px-4 py-3 rounded-xl whitespace-nowrap transition-all duration-300 text-sm font-semibold bg-gradient-to-r from-cyber-blue to-neon-purple text-white shadow-lg" data-category="all">
+                        <i class="fas fa-globe"></i>
+                        <span>All Missions</span>
+                    </button>
+                    <button class="filter-category flex items-center gap-2 px-4 py-3 rounded-xl whitespace-nowrap transition-all duration-300 text-sm font-semibold cyber-glass-light text-gray-300 hover:text-white hover:border-cyber-blue/50" data-category="youtube">
+                        <i class="fab fa-youtube text-red-500"></i>
+                        <span>YouTube</span>
+                    </button>
+                    <button class="filter-category flex items-center gap-2 px-4 py-3 rounded-xl whitespace-nowrap transition-all duration-300 text-sm font-semibold cyber-glass-light text-gray-300 hover:text-white hover:border-cyber-blue/50" data-category="tiktok">
+                        <i class="fab fa-tiktok"></i>
+                        <span>TikTok</span>
+                    </button>
+                    <button class="filter-category flex items-center gap-2 px-4 py-3 rounded-xl whitespace-nowrap transition-all duration-300 text-sm font-semibold cyber-glass-light text-gray-300 hover:text-white hover:border-cyber-blue/50" data-category="telegram">
+                        <i class="fab fa-telegram text-blue-400"></i>
+                        <span>Telegram</span>
+                    </button>
+                    <button class="filter-category flex items-center gap-2 px-4 py-3 rounded-xl whitespace-nowrap transition-all duration-300 text-sm font-semibold cyber-glass-light text-gray-300 hover:text-white hover:border-cyber-blue/50" data-category="instagram">
+                        <i class="fab fa-instagram text-pink-500"></i>
+                        <span>Instagram</span>
+                    </button>
+                    <button class="filter-category flex items-center gap-2 px-4 py-3 rounded-xl whitespace-nowrap transition-all duration-300 text-sm font-semibold cyber-glass-light text-gray-300 hover:text-white hover:border-cyber-blue/50" data-category="review">
+                        <i class="fas fa-star text-yellow-500"></i>
+                        <span>Review</span>
+                    </button>
+                    <button class="filter-category flex items-center gap-2 px-4 py-3 rounded-xl whitespace-nowrap transition-all duration-300 text-sm font-semibold cyber-glass-light text-gray-300 hover:text-white hover:border-cyber-blue/50" data-category="register">
+                        <i class="fas fa-user-plus text-indigo-400"></i>
+                        <span>Register</span>
+                    </button>
+                </div>
+                
+                <!-- Tasks Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="tasksGrid">
+                    <!-- Tasks will be dynamically inserted here -->
+                </div>
+            </div>
+
+            <!-- Profile Tab Content -->
+            <div id="profileTab" class="hidden space-y-6">
+                <!-- User Profile Card -->
+                <div class="hologram-card p-6">
+                    <div class="flex flex-col items-center">
+                        <div class="relative mb-4">
+                            <div class="w-32 h-32 rounded-full border-4 border-cyber-blue/30 p-1">
+                                <div class="w-full h-full rounded-full bg-gradient-to-r from-cyber-blue to-neon-purple flex items-center justify-center">
+                                    <i class="fas fa-user-astronaut text-4xl text-white"></i>
+                                </div>
+                            </div>
+                            <div class="absolute bottom-2 right-2 w-8 h-8 bg-matrix-green rounded-full border-4 border-quantum-black flex items-center justify-center">
+                                <i class="fas fa-check text-xs text-white"></i>
+                            </div>
+                        </div>
+                        <h2 class="text-2xl font-bold text-white mb-1" id="userName">CYBER_AHMED</h2>
+                        <p class="text-gray-400 text-sm font-mono bg-void-gray inline-block px-4 py-1.5 rounded-full">ID: USER_882910</p>
+                        
+                        <div class="mt-8 w-full">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-sm text-gray-400">Task Completion</span>
+                                <span class="text-sm font-bold text-matrix-green">98%</span>
+                            </div>
+                            <div class="w-full h-2 bg-void-gray rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-matrix-green to-cyan-500 rounded-full" style="width: 98%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8 grid grid-cols-3 gap-6 text-center">
+                            <div class="flex flex-col items-center">
+                                <div class="text-2xl font-black text-white font-orbitron">15</div>
+                                <div class="text-xs text-gray-500 uppercase tracking-wider mt-1">Completed</div>
+                            </div>
+                            <div class="flex flex-col items-center border-x border-white/10 px-6">
+                                <div class="text-2xl font-black text-cyber-blue font-orbitron">12</div>
+                                <div class="text-xs text-gray-500 uppercase tracking-wider mt-1">Referrals</div>
+                            </div>
+                            <div class="flex flex-col items-center">
+                                <div class="text-2xl font-black text-hologram-pink font-orbitron">5</div>
+                                <div class="text-xs text-gray-500 uppercase tracking-wider mt-1">Streak</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cyber Settings -->
+                <div class="space-y-4">
+                    <h3 class="text-lg font-bold text-white">Cyber Settings</h3>
+                    <div class="cyber-glass rounded-2xl overflow-hidden">
+                        <div class="p-5 flex items-center justify-between border-b border-white/5 hover:bg-white/5 transition-colors cursor-pointer group">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-gradient-to-r from-cyber-blue/20 to-cyan-500/20 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                    <i class="fas fa-wallet text-cyber-blue text-xl"></i>
+                                </div>
+                                <div>
+                                    <span class="text-sm font-medium text-white">Quantum Wallet</span>
+                                    <p class="text-xs text-gray-500">Manage your payment methods</p>
+                                </div>
+                            </div>
+                            <i class="fas fa-chevron-right text-gray-400 group-hover:text-cyber-blue transition-colors"></i>
+                        </div>
+                        <div class="p-5 flex items-center justify-between border-b border-white/5 hover:bg-white/5 transition-colors cursor-pointer group">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-gradient-to-r from-matrix-green/20 to-emerald-500/20 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                    <i class="fas fa-shield-alt text-matrix-green text-xl"></i>
+                                </div>
+                                <div>
+                                    <span class="text-sm font-medium text-white">Security Matrix</span>
+                                    <p class="text-xs text-gray-500">Encryption & verification</p>
+                                </div>
+                            </div>
+                            <i class="fas fa-chevron-right text-gray-400 group-hover:text-matrix-green transition-colors"></i>
+                        </div>
+                        <div class="p-5 flex items-center justify-between hover:bg-white/5 transition-colors cursor-pointer group">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-gradient-to-r from-hologram-pink/20 to-rose-500/20 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                    <i class="fas fa-sign-out-alt text-hologram-pink text-xl"></i>
+                                </div>
+                                <div>
+                                    <span class="text-sm font-medium text-white">Logout</span>
+                                    <p class="text-xs text-gray-500">Terminate current session</p>
+                                </div>
+                            </div>
+                            <i class="fas fa-chevron-right text-gray-400 group-hover:text-hologram-pink transition-colors"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Referrals Tab Content -->
+            <div id="referralsTab" class="hidden space-y-6">
+                <!-- Referral Header -->
+                <div class="hologram-card p-6 text-center">
+                    <div class="relative">
+                        <div class="absolute top-0 right-0 p-5 opacity-10">
+                            <i class="fas fa-network-wired text-6xl text-cyber-blue"></i>
+                        </div>
+                        <h2 class="text-2xl font-bold text-white mb-3">Quantum Network</h2>
+                        <p class="text-gray-300 text-sm mb-5 max-w-md mx-auto">
+                            Expand your network and earn 10% commission on every task completed by your referrals.
+                        </p>
+                        <div class="inline-flex items-center bg-gradient-to-r from-cyber-blue/20 to-neon-purple/20 text-white font-bold px-4 py-2 rounded-full text-sm backdrop-blur-sm border border-cyber-blue/30">
+                            <i class="fas fa-bolt mr-2"></i>
+                            <span>10% Quantum Commission</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Referral Stats -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="hologram-card p-5 text-center">
+                        <div class="text-3xl font-black text-cyber-blue font-orbitron mb-2" id="referralCount">12</div>
+                        <div class="text-sm text-gray-500 font-medium">Active Nodes</div>
+                        <div class="text-xs text-gray-400 mt-1">In your network</div>
+                    </div>
+                    <div class="hologram-card p-5 text-center">
+                        <div class="text-3xl font-black text-matrix-green font-orbitron mb-2">$<span id="referralEarnings">8.50</span></div>
+                        <div class="text-sm text-gray-500 font-medium">Quantum Earnings</div>
+                        <div class="text-xs text-gray-400 mt-1">From network</div>
+                    </div>
+                </div>
+
+                <!-- Quantum Link -->
+                <div class="hologram-card p-5">
+                    <h3 class="font-bold text-sm mb-3 text-gray-300 uppercase tracking-wider font-orbitron">YOUR QUANTUM LINK</h3>
+                    <div class="flex gap-2">
+                        <div class="flex-1 bg-black/40 border border-cyber-blue/30 rounded-xl px-4 py-3 text-sm font-mono text-gray-300 truncate select-all" id="referralLink">
+                            https://quantum.earnapp.io/ref/CYBER_AHMED_2026
+                        </div>
+                        <button id="copyReferralBtn" class="px-5 rounded-xl font-semibold transition-all flex items-center justify-center cyber-btn">
+                            <i class="fas fa-qrcode mr-2"></i>
+                            <span>Share</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Withdraw Tab Content -->
+            <div id="withdrawTab" class="hidden space-y-6">
+                <h2 class="text-2xl font-bold text-white">Quantum Withdrawal</h2>
+                
+                <!-- Balance Card -->
+                <div class="hologram-card p-6 text-center relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-40 h-40 bg-gradient-to-r from-matrix-green/10 to-cyan-500/10 rounded-full blur-3xl"></div>
+                    <div class="text-gray-400 text-sm font-medium mb-2 uppercase tracking-wide font-orbitron">QUANTUM BALANCE</div>
+                    <div class="text-5xl font-black text-white font-orbitron mb-2">$<span id="withdrawBalance">12.75</span></div>
+                    <div class="text-xs text-matrix-green font-orbitron">Minimum quantum transfer: $5.00</div>
+                </div>
+
+                <!-- Withdrawal Method Selection -->
+                <div>
+                    <h3 class="text-sm font-bold text-gray-400 uppercase tracking-wider mb-3 font-orbitron">SELECT QUANTUM CHANNEL</h3>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        <button class="withdraw-method p-4 rounded-xl text-center transition-all duration-300 border relative bg-gradient-to-r from-cyber-blue to-neon-purple border-cyber-blue text-white shadow-lg hover:scale-105" data-method="zaad">
+                            <div class="text-2xl mb-3">🏦</div>
+                            <div class="text-xs font-bold">Quantum Zaad</div>
+                            <div class="text-xs text-white/80 mt-1">Min $5</div>
+                        </button>
+                        <button class="withdraw-method p-4 rounded-xl text-center transition-all duration-300 border cyber-glass-light text-gray-300 hover:text-white hover:border-cyber-blue/50 hover:scale-105" data-method="edahab">
+                            <div class="text-2xl mb-3">💳</div>
+                            <div class="text-xs font-bold">e-Dahab Pro</div>
+                            <div class="text-xs text-gray-500 mt-1">Min $5</div>
+                        </button>
+                        <button class="withdraw-method p-4 rounded-xl text-center transition-all duration-300 border cyber-glass-light text-gray-300 hover:text-white hover:border-cyber-blue/50 hover:scale-105" data-method="payeer">
+                            <div class="text-2xl mb-3">🌐</div>
+                            <div class="text-xs font-bold">Payeer X</div>
+                            <div class="text-xs text-gray-500 mt-1">Min $10</div>
+                        </button>
+                        <button class="withdraw-method p-4 rounded-xl text-center transition-all duration-300 border cyber-glass-light text-gray-300 hover:text-white hover:border-cyber-blue/50 hover:scale-105" data-method="crypto">
+                            <div class="text-2xl mb-3">₿</div>
+                            <div class="text-xs font-bold">Quantum USDT</div>
+                            <div class="text-xs text-gray-500 mt-1">Min $20</div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Withdrawal Form -->
+                <div class="hologram-card p-5">
+                    <div class="space-y-5">
+                        <!-- Amount -->
+                        <div>
+                            <label class="block text-sm font-medium mb-3 text-gray-300 font-orbitron">QUANTUM AMOUNT</label>
+                            <div class="relative">
+                                <span class="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 text-xl font-bold">$</span>
+                                <input type="number" id="withdrawAmount" placeholder="0.00" class="cyber-input w-full pl-10 pr-4 py-4 text-xl">
+                            </div>
+                            <div class="flex justify-between mt-2 text-xs">
+                                <span class="text-gray-500" id="minAmount">Quantum Min: $5.00</span>
+                                <span class="text-matrix-green font-orbitron" id="maxAmount">Quantum Max: $12.75</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Account Info -->
+                        <div>
+                            <label class="block text-sm font-medium mb-3 text-gray-300 font-orbitron" id="accountLabel">ZAAD QUANTUM ADDRESS</label>
+                            <input type="text" id="accountInfo" placeholder="Enter your quantum address" class="cyber-input w-full p-4">
+                        </div>
+                        
+                        <!-- Message Area -->
+                        <div id="withdrawMessage" class="hidden p-3 rounded-lg text-sm"></div>
+                        
+                        <!-- Withdrawal Button -->
+                        <button id="withdrawButton" class="w-full cyber-btn py-4 text-lg">
+                            <i class="fas fa-paper-plane mr-2"></i>
+                            INITIATE QUANTUM TRANSFER
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Cyber Navigation -->
+        <nav class="fixed bottom-0 left-0 right-0 cyber-glass border-t border-cyber-blue/20 pb-safe z-30">
+            <div class="flex justify-between items-center px-6 py-3 max-w-6xl mx-auto">
+                <button class="nav-button flex flex-col items-center p-3 rounded-xl transition-all duration-300 w-full text-cyber-blue group" data-tab="home">
+                    <div class="relative">
+                        <i class="fas fa-home text-xl mb-1"></i>
+                        <div class="absolute -top-1 -right-1 w-2 h-2 bg-cyber-blue rounded-full group-hover:animate-ping"></div>
+                    </div>
+                    <span class="text-xs font-medium font-orbitron">Quantum Hub</span>
+                </button>
+                <button class="nav-button flex flex-col items-center p-3 rounded-xl transition-all duration-300 w-full text-gray-400 hover:text-cyber-blue group" data-tab="tasks">
+                    <i class="fas fa-tasks text-xl mb-1"></i>
+                    <span class="text-xs font-medium font-orbitron">Missions</span>
+                </button>
+                <button class="nav-button flex flex-col items-center p-3 rounded-xl transition-all duration-300 w-full text-gray-400 hover:text-cyber-blue group" data-tab="referrals">
+                    <i class="fas fa-network-wired text-xl mb-1"></i>
+                    <span class="text-xs font-medium font-orbitron">Network</span>
+                </button>
+                <button class="nav-button flex flex-col items-center p-3 rounded-xl transition-all duration-300 w-full text-gray-400 hover:text-cyber-blue group" data-tab="withdraw">
+                    <i class="fas fa-wallet text-xl mb-1"></i>
+                    <span class="text-xs font-medium font-orbitron">Quantum Cash</span>
+                </button>
+                <button class="nav-button flex flex-col items-center p-3 rounded-xl transition-all duration-300 w-full text-gray-400 hover:text-cyber-blue group" data-tab="profile">
+                    <i class="fas fa-user-astronaut text-xl mb-1"></i>
+                    <span class="text-xs font-medium font-orbitron">Profile</span>
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Task Instruction Modal -->
+    <div id="taskInstructionModal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="cyber-glass rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-hidden flex flex-col shadow-2xl border border-cyber-blue/30">
+            <!-- Modal content will be dynamically inserted here -->
+        </div>
+    </div>
+
+    <!-- Quantum Proof Submission Modal -->
+    <div id="taskProofModal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="cyber-glass rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-hidden flex flex-col shadow-2xl border border-matrix-green/30">
+            <!-- Proof submission content will be dynamically inserted here -->
+        </div>
+    </div>
+
+    <!-- Quantum Notification -->
+    <div id="notificationToast" class="fixed top-5 right-5 z-50 max-w-sm hidden">
+        <div class="cyber-glass rounded-xl p-4 shadow-2xl border-l-4 border-cyber-blue transform transition-all duration-300 translate-x-full">
+            <div class="flex items-start">
+                <div class="flex-shrink-0">
+                    <div id="notificationIcon" class="w-10 h-10 rounded-full bg-gradient-to-r from-cyber-blue to-neon-purple flex items-center justify-center">
+                        <i class="fas fa-info-circle text-white"></i>
+                    </div>
+                </div>
+                <div class="ml-3 flex-1">
+                    <p id="notificationMessage" class="text-sm font-medium text-white">Quantum notification</p>
+                    <p class="text-xs text-gray-400 mt-1" id="notificationSubtext">System message</p>
+                </div>
+                <button id="closeNotification" class="ml-4 text-gray-400 hover:text-white">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // App Data
+        const appData = {
+            user: {
+                telegram_username: 'CYBER_AHMED',
+                app_uid: 'USER_882910',
+                referral_code: 'CYBER_AHMED_2026'
+            },
+            balance: {
+                balance: 12.75,
+                pending_balance: 3.25,
+                total_earned: 25.50
+            },
+            referrals: {
+                referralCount: 12,
+                totalCommission: 8.50
+            },
+            tasks: [
+                {
+                    id: 1,
+                    title: 'Subscribe to Quantum YouTube Channel',
+                    platform: 'youtube',
+                    reward: 0.75,
+                    description: 'Subscribe to our quantum tech channel and watch the latest video analysis.',
+                    instructions: '1. Click the quantum link below\n2. Engage with the Subscribe button\n3. Watch the latest video for 45+ seconds\n4. Capture quantum proof screenshot',
+                    requirements: 'Quantum screenshot showing subscription with username matrix',
+                    url: 'https://youtube.com',
+                    type: 'Quantum Subscribe',
+                    proofType: 'screenshot',
+                    difficulty: 'Easy',
+                    timeEstimate: '5 mins',
+                    tags: ['YouTube', 'Subscribe', 'Tech']
+                },
+                {
+                    id: 2,
+                    title: 'Follow TikTok Quantum Creator',
+                    platform: 'tiktok',
+                    reward: 0.45,
+                    description: 'Follow our quantum content creator and engage with 3 neural posts.',
+                    instructions: '1. Access the neural network profile\n2. Activate Follow protocol\n3. Engage with 3 quantum posts\n4. Capture neural proof',
+                    requirements: 'Proof of follow in the quantum network',
+                    url: 'https://tiktok.com',
+                    type: 'Neural Follow',
+                    proofType: 'screenshot',
+                    difficulty: 'Easy',
+                    timeEstimate: '3 mins',
+                    tags: ['TikTok', 'Follow', 'Social']
+                },
+                {
+                    id: 3,
+                    title: 'Join Quantum Telegram Network',
+                    platform: 'telegram',
+                    reward: 0.35,
+                    description: 'Become part of our quantum discussion network for 24+ hours.',
+                    instructions: '1. Enter the quantum chat portal\n2. Send greeting protocol\n3. Maintain presence for 24 quantum hours\n4. Capture network proof',
+                    requirements: 'Quantum proof of network membership',
+                    url: 'https://t.me/quantum',
+                    type: 'Network Join',
+                    proofType: 'screenshot',
+                    difficulty: 'Easy',
+                    timeEstimate: '2 mins',
+                    tags: ['Telegram', 'Network', 'Community']
+                },
+                {
+                    id: 4,
+                    taskId: "QUANTUM_REG_101",
+                    title: "Quantum Account Registration",
+                    platform: 'register',
+                    reward: 1.25,
+                    details: {
+                        'Quantum Name': 'Numbers',
+                        'Neural Handle': '✖️',
+                        'Quantum Email': 'quantum.user@neural.net',
+                        'Encryption Key': 'nrjXvDq6AdyQ',
+                        'Backup Neural': 'backup@quantum.io'
+                    },
+                    description: "Register a quantum account using the neural credentials provided below. Essential for network access.",
+                    instructions: '1. Access the quantum registration portal\n2. Input neural credentials exactly\n3. Complete quantum verification\n4. Capture registration matrix',
+                    requirements: 'Quantum registration confirmation proof',
+                    url: 'https://quantum-register.io',
+                    type: 'Quantum Registration',
+                    proofType: 'screenshot',
+                    difficulty: 'Medium',
+                    timeEstimate: '8 mins',
+                    tags: ['Register', 'Account', 'Verification']
+                },
+                {
+                    id: 5,
+                    taskId: "NEURAL_REVIEW_2026",
+                    title: "Submit 5-Star Quantum Review",
+                    platform: 'review',
+                    reward: 1.50,
+                    details: {
+                        'Quantum Review Portal': 'https://review.quantum.io/app2026',
+                        'Review Neural Text': 'This quantum platform exceeds all neural expectations! The interface is intuitive and the rewards are substantial. Five quantum stars! ⭐⭐⭐⭐⭐'
+                    },
+                    description: "Generate a quantum review on the specified neural platform using the provided quantum text.",
+                    instructions: '1. Access the quantum review matrix\n2. Create neural account if required\n3. Input quantum review text\n4. Submit and capture proof',
+                    requirements: 'Quantum review submission proof',
+                    url: 'https://quantum-reviews.io',
+                    type: 'Neural Review',
+                    proofType: 'screenshot',
+                    difficulty: 'Medium',
+                    timeEstimate: '7 mins',
+                    tags: ['Review', 'Feedback', 'Rating']
+                },
+                {
+                    id: 6,
+                    title: 'Quantum Instagram Engagement',
+                    platform: 'instagram',
+                    reward: 0.65,
+                    description: 'Engage with our quantum content on Instagram with meaningful neural commentary.',
+                    instructions: '1. Access the quantum Instagram post\n2. Generate meaningful neural comment\n3. Post quantum engagement\n4. Capture proof of interaction',
+                    requirements: 'Quantum proof of Instagram engagement',
+                    url: 'https://instagram.com/quantum',
+                    type: 'Neural Comment',
+                    proofType: 'screenshot',
+                    difficulty: 'Easy',
+                    timeEstimate: '4 mins',
+                    tags: ['Instagram', 'Comment', 'Social']
+                }
+            ],
+            withdrawalMethods: {
+                zaad: { min: 5, placeholder: 'Quantum Zaad Number', example: '25261XXXXXX' },
+                edahab: { min: 5, placeholder: 'e-Dahab Pro Number', example: '25261XXXXXX' },
+                payeer: { min: 10, placeholder: 'Payeer X Account ID', example: 'P1000000000' },
+                crypto: { min: 20, placeholder: 'Quantum USDT Address', example: 'Txxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx' }
+            },
+            platformIcons: {
+                youtube: '<i class="fab fa-youtube text-red-500"></i>',
+                tiktok: '<i class="fab fa-tiktok"></i>',
+                telegram: '<i class="fab fa-telegram text-blue-400"></i>',
+                instagram: '<i class="fab fa-instagram text-pink-500"></i>',
+                review: '<i class="fas fa-star text-yellow-500"></i>',
+                register: '<i class="fas fa-user-plus text-indigo-400"></i>',
+                default: '<i class="fas fa-question-circle text-cyber-blue"></i>'
+            },
+            platformColors: {
+                youtube: 'from-red-600 to-red-800',
+                tiktok: 'from-gray-900 to-black',
+                telegram: 'from-blue-600 to-blue-800',
+                instagram: 'from-pink-600 to-purple-800',
+                review: 'from-yellow-600 to-amber-800',
+                register: 'from-indigo-600 to-purple-800',
+                default: 'from-cyber-blue to-neon-purple'
+            },
+            activeTab: 'home',
+            activeCategory: 'all',
+            currentTask: null,
+            proofImage: null,
+            proofText: ''
+        };
+
+        // DOM Elements
+        const loadingScreen = document.getElementById('loadingScreen');
+        const appContainer = document.getElementById('appContainer');
+        const navButtons = document.querySelectorAll('.nav-button');
+        const categoryButtons = document.querySelectorAll('.filter-category');
+        const withdrawMethods = document.querySelectorAll('.withdraw-method');
+        const copyReferralBtn = document.getElementById('copyReferralBtn');
+        const withdrawButton = document.getElementById('withdrawButton');
+        const withdrawAmount = document.getElementById('withdrawAmount');
+        const accountInfo = document.getElementById('accountInfo');
+        const withdrawMessage = document.getElementById('withdrawMessage');
+
+        // Initialize App
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set futuristic date
+            document.getElementById('currentDate').textContent = `SYSTEM DATE: 2026-01-15 | QUANTUM TIME: ${new Date().toLocaleTimeString('en-US', {hour12: false})}`;
+
+            // Simulate quantum loading
+            setTimeout(() => {
+                loadingScreen.classList.add('opacity-0');
+                setTimeout(() => {
+                    loadingScreen.classList.add('hidden');
+                    appContainer.classList.remove('hidden');
+                    
+                    // Initialize UI
+                    updateUI();
+                    renderFeaturedTasks();
+                    renderTasksGrid();
+                    renderAIRecommendations();
+                    
+                    // Set up event listeners
+                    setupEventListeners();
+                    
+                    // Show quantum welcome
+                    setTimeout(() => {
+                        showNotification('Quantum system initialized. Welcome back, Cyber_Ahmed.', 'info', 'System Ready');
+                    }, 1000);
+                }, 500);
+            }, 2000);
+        });
+
+        // Update UI with current data
+        function updateUI() {
+            // Update balance displays
+            document.getElementById('currentBalance').textContent = appData.balance.balance.toFixed(2);
+            document.getElementById('availableBalance').textContent = appData.balance.balance.toFixed(2);
+            document.getElementById('totalEarned').textContent = appData.balance.total_earned.toFixed(2);
+            document.getElementById('pendingBalance').textContent = appData.balance.pending_balance.toFixed(2);
+            document.getElementById('withdrawBalance').textContent = appData.balance.balance.toFixed(2);
+            document.getElementById('maxAmount').textContent = `Quantum Max: $${appData.balance.balance.toFixed(2)}`;
+            
+            // Update referral data
+            document.getElementById('referralCount').textContent = appData.referrals.referralCount;
+            document.getElementById('referralEarnings').textContent = appData.referrals.totalCommission.toFixed(2);
+            
+            // Update user name
+            document.getElementById('userName').textContent = appData.user.telegram_username;
+        }
+
+        // Render featured tasks on home tab
+        function renderFeaturedTasks() {
+            const featuredTasksContainer = document.getElementById('featuredTasks');
+            featuredTasksContainer.innerHTML = '';
+            
+            // Show first 3 tasks
+            const featuredTasks = appData.tasks.slice(0, 3);
+            
+            featuredTasks.forEach(task => {
+                const taskElement = createTaskCard(task, true);
+                featuredTasksContainer.appendChild(taskElement);
+            });
+        }
+
+        // Render all tasks in tasks tab
+        function renderTasksGrid() {
+            const tasksGridContainer = document.getElementById('tasksGrid');
+            tasksGridContainer.innerHTML = '';
+            
+            // Filter tasks based on active category
+            let filteredTasks = appData.tasks;
+            if (appData.activeCategory !== 'all') {
+                filteredTasks = appData.tasks.filter(task => task.platform === appData.activeCategory);
+            }
+            
+            // Update tasks count
+            document.getElementById('tasksCount').textContent = `${filteredTasks.length} QUANTUM MISSIONS`;
+            
+            if (filteredTasks.length === 0) {
+                tasksGridContainer.innerHTML = `
+                    <div class="col-span-3 hologram-card p-10 text-center">
+                        <div class="w-20 h-20 rounded-full bg-gradient-to-r from-cyber-blue/20 to-neon-purple/20 flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-search text-cyber-blue text-2xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-300 mb-2">NO QUANTUM MISSIONS FOUND</h3>
+                        <p class="text-gray-500 text-sm max-w-[300px] mx-auto">
+                            Adjust your quantum filters or check back for new neural missions.
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+            
+            filteredTasks.forEach(task => {
+                const taskElement = createTaskCard(task, false);
+                tasksGridContainer.appendChild(taskElement);
+            });
+        }
+
+        // Render AI recommendations
+        function renderAIRecommendations() {
+            const aiContainer = document.getElementById('aiRecommendations');
+            aiContainer.innerHTML = '';
+            
+            // Create AI recommendations based on user activity
+            const recommendations = [
+                { task: appData.tasks[0], reason: "Matches your tech interests", confidence: "92%" },
+                { task: appData.tasks[3], reason: "High reward for your skill level", confidence: "88%" },
+                { task: appData.tasks[4], reason: "Similar to your previous high-rated tasks", confidence: "95%" }
+            ];
+            
+            recommendations.forEach(rec => {
+                const recElement = document.createElement('div');
+                recElement.className = 'flex items-center justify-between p-3 rounded-lg bg-white/5 hover:bg-white/10 transition-colors cursor-pointer';
+                recElement.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-lg bg-gradient-to-r ${appData.platformColors[rec.task.platform]} flex items-center justify-center">
+                            ${appData.platformIcons[rec.task.platform]}
+                        </div>
+                        <div>
+                            <p class="text-sm font-medium text-white">${rec.task.title}</p>
+                            <p class="text-xs text-gray-400">${rec.reason}</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-lg font-bold text-matrix-green">$${rec.task.reward.toFixed(2)}</div>
+                        <div class="text-xs text-gray-500">${rec.confidence} match</div>
+                    </div>
+                `;
+                
+                recElement.addEventListener('click', () => openTaskInstructionModal(rec.task));
+                aiContainer.appendChild(recElement);
+            });
+        }
+
+        // Create task card
+        function createTaskCard(task, isFeatured = false) {
+            const colorGradient = appData.platformColors[task.platform] || appData.platformColors.default;
+            
+            const taskElement = document.createElement('div');
+            taskElement.className = `hologram-card p-4 cursor-pointer transition-all duration-300 hover:scale-[1.02] hover:shadow-2xl ${isFeatured ? 'animate-float' : ''}`;
+            taskElement.dataset.taskId = task.id;
+            
+            taskElement.innerHTML = `
+                <div class="relative">
+                    <!-- Task Header -->
+                    <div class="flex justify-between items-start mb-3">
+                        <div class="flex-1">
+                            <h4 class="font-bold text-white line-clamp-1">${task.title}</h4>
+                            <div class="flex items-center gap-2 mt-1">
+                                <span class="text-xs px-2 py-1 rounded-full bg-gradient-to-r ${colorGradient} text-white">${task.platform.toUpperCase()}</span>
+                                <span class="text-xs text-gray-500">• ${task.difficulty}</span>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-2xl font-black text-matrix-green font-orbitron">$${task.reward.toFixed(2)}</div>
+                            <div class="text-xs text-gray-500">Quantum Reward</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Task Description -->
+                    <p class="text-sm text-gray-300 line-clamp-2 mb-4">${task.description}</p>
+                    
+                    <!-- Task Meta -->
+                    <div class="flex items-center justify-between text-xs text-gray-500 mb-4">
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-clock"></i>
+                            <span>${task.timeEstimate}</span>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            ${task.tags.map(tag => `<span class="px-2 py-1 rounded bg-void-gray">${tag}</span>`).join('')}
+                        </div>
+                    </div>
+                    
+                    <!-- Action Button -->
+                    <button class="start-task-btn w-full cyber-btn py-2.5">
+                        <i class="fas fa-play mr-2"></i>
+                        INITIATE QUANTUM MISSION
+                    </button>
+                    
+                    <!-- Hologram Scan Line -->
+                    <div class="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-cyber-blue via-neon-purple to-hologram-pink rounded-b-lg overflow-hidden">
+                        <div class="h-full w-1/3 bg-white/30 animate-hologram-scan"></div>
+                    </div>
+                </div>
+            `;
+            
+            // Add click event to start task
+            const startBtn = taskElement.querySelector('.start-task-btn');
+            startBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                openTaskInstructionModal(task);
+            });
+            
+            // Also make card clickable
+            taskElement.addEventListener('click', (e) => {
+                if (!e.target.closest('.start-task-btn')) {
+                    openTaskInstructionModal(task);
+                }
+            });
+            
+            return taskElement;
+        }
+
+        // Open task instruction modal
+        function openTaskInstructionModal(task) {
+            appData.currentTask = task;
+            
+            const modal = document.getElementById('taskInstructionModal');
+            const modalContent = modal.querySelector('.cyber-glass');
+            
+            // Create modal content
+            modalContent.innerHTML = `
+                <!-- Modal Header -->
+                <div class="sticky top-0 cyber-glass p-6 border-b border-cyber-blue/20 flex items-center justify-between z-10">
+                    <div>
+                        <h2 class="text-xl font-bold text-white font-orbitron">QUANTUM MISSION BRIEFING</h2>
+                        <p class="text-xs text-cyber-blue">Follow neural protocols carefully</p>
+                    </div>
+                    <button id="closeInstructionModal" class="p-2 rounded-full text-gray-400 hover:text-white hover:bg-white/10 transition-all">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                
+                <!-- Modal Body -->
+                <div class="p-6 pb-8 overflow-y-auto cyber-scrollbar">
+                    <div class="space-y-6">
+                        <!-- Mission Header -->
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <h3 class="font-bold text-2xl text-white mb-2">${task.title}</h3>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-xs px-3 py-1 rounded-full bg-gradient-to-r ${appData.platformColors[task.platform]} text-white">${task.platform.toUpperCase()}</span>
+                                    <span class="text-xs text-gray-500">${task.type}</span>
+                                    <span class="text-xs px-2 py-1 rounded-full bg-void-gray text-gray-400">${task.difficulty}</span>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-3xl font-black text-matrix-green font-orbitron">$${task.reward.toFixed(2)}</div>
+                                <div class="text-xs text-gray-500">Quantum Reward</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Mission Description -->
+                        <div class="cyber-glass-light rounded-xl p-4">
+                            <p class="text-sm text-gray-300">${task.description}</p>
+                        </div>
+                        
+                        <!-- Quantum Details (if available) -->
+                        ${task.details ? `
+                            <div class="cyber-glass-light rounded-xl p-4 border border-cyber-blue/30">
+                                <div class="flex items-center gap-2 mb-3">
+                                    <i class="fas fa-key text-cyber-blue"></i>
+                                    <h4 class="font-bold text-sm text-white uppercase tracking-wide font-orbitron">QUANTUM CREDENTIALS</h4>
+                                </div>
+                                <div class="space-y-3">
+                                    ${Object.entries(task.details).map(([key, value]) => `
+                                        <div class="flex justify-between items-center bg-black/30 p-3 rounded-lg">
+                                            <div class="flex-1 min-w-0">
+                                                <p class="text-xs font-semibold text-gray-400 font-mono">${key}</p>
+                                                <p class="text-sm text-white font-mono truncate">${value}</p>
+                                            </div>
+                                            <button class="copy-quantum-data p-2 ml-3 bg-cyber-blue/20 text-cyber-blue rounded-lg hover:bg-cyber-blue/30 transition-colors" data-value="${value}">
+                                                <i class="fas fa-copy"></i>
+                                            </button>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                                <p class="mt-3 text-xs text-cyber-blue"><i class="fas fa-exclamation-circle mr-1"></i> Use quantum credentials exactly as provided</p>
+                            </div>
+                        ` : ''}
+                        
+                        <!-- Neural Instructions -->
+                        <div class="space-y-3">
+                            <h4 class="font-bold text-sm text-white uppercase tracking-wide font-orbitron">NEURAL PROTOCOLS</h4>
+                            <div class="cyber-glass-light rounded-xl p-4">
+                                <div class="space-y-4">
+                                    ${task.instructions.split('\n').map((step, index) => `
+                                        <div class="flex items-start gap-3">
+                                            <div class="flex-shrink-0 w-8 h-8 rounded-full bg-gradient-to-r from-cyber-blue/30 to-neon-purple/30 text-cyber-blue flex items-center justify-center text-sm font-bold">
+                                                ${index + 1}
+                                            </div>
+                                            <p class="text-sm text-gray-300">${step}</p>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Quantum Requirements -->
+                        <div class="cyber-glass-light rounded-xl p-4 border border-matrix-green/30">
+                            <div class="flex items-center gap-2 mb-2">
+                                <i class="fas fa-camera text-matrix-green"></i>
+                                <h4 class="font-bold text-sm text-white uppercase tracking-wide font-orbitron">QUANTUM PROOF REQUIREMENTS</h4>
+                            </div>
+                            <p class="text-sm text-matrix-green/80 pl-6">${task.requirements}</p>
+                        </div>
+                        
+                        <!-- Quantum Actions -->
+                        <div class="space-y-3 pt-4">
+                            ${task.url ? `
+                                <a href="${task.url}" target="_blank" class="block w-full cyber-glass-light border border-cyber-blue/30 hover:border-cyber-blue text-cyber-blue font-medium py-3.5 rounded-xl transition-all flex items-center justify-center gap-2 group">
+                                    <span>ACCESS QUANTUM PORTAL</span>
+                                    <i class="fas fa-external-link-alt transform group-hover:translate-x-1 transition-transform"></i>
+                                </a>
+                            ` : ''}
+                            
+                            <button id="startQuantumMissionBtn" class="w-full cyber-btn py-4 text-lg">
+                                <i class="fas fa-play-circle mr-2"></i>
+                                MISSION COMPLETE - SUBMIT QUANTUM PROOF
+                            </button>
+                            
+                            <button id="cancelQuantumMissionBtn" class="w-full cyber-glass-light text-gray-300 font-medium py-3 rounded-xl hover:bg-white/10 transition-colors">
+                                ABORT QUANTUM MISSION
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Show modal
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            
+            // Add event listeners
+            document.getElementById('closeInstructionModal').addEventListener('click', closeTaskInstructionModal);
+            document.getElementById('cancelQuantumMissionBtn').addEventListener('click', closeTaskInstructionModal);
+            
+            // Add copy functionality for quantum data
+            const copyButtons = modal.querySelectorAll('.copy-quantum-data');
+            copyButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const text = this.getAttribute('data-value');
+                    copyToClipboard(text);
+                    showNotification('Quantum data copied to neural buffer', 'success', 'System');
+                });
+            });
+            
+            // Start quantum mission
+            document.getElementById('startQuantumMissionBtn').addEventListener('click', function() {
+                closeTaskInstructionModal();
+                setTimeout(() => {
+                    openTaskProofModal(task);
+                }, 300);
+            });
+        }
+
+        // Open task proof submission modal
+        function openTaskProofModal(task) {
+            const modal = document.getElementById('taskProofModal');
+            const modalContent = modal.querySelector('.cyber-glass');
+            
+            // Create modal content
+            modalContent.innerHTML = `
+                <!-- Modal Header -->
+                <div class="sticky top-0 cyber-glass p-6 border-b border-matrix-green/20 flex items-center justify-between z-10">
+                    <div>
+                        <h2 class="text-xl font-bold text-white font-orbitron">QUANTUM PROOF SUBMISSION</h2>
+                        <p class="text-xs text-matrix-green">Upload neural proof to verify completion</p>
+                    </div>
+                    <button id="closeProofModal" class="p-2 rounded-full text-gray-400 hover:text-white hover:bg-white/10 transition-all">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                
+                <!-- Modal Body -->
+                <div class="p-6 pb-8 overflow-y-auto cyber-scrollbar">
+                    <div class="space-y-6">
+                        <!-- Mission Info -->
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <h3 class="font-bold text-xl text-white mb-1">${task.title}</h3>
+                                <div class="text-sm text-gray-400">Quantum Reward: <span class="text-matrix-green font-bold">$${task.reward.toFixed(2)}</span></div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div class="w-3 h-3 bg-matrix-green rounded-full animate-pulse"></div>
+                                <span class="text-xs text-matrix-green">PROOF PENDING</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Proof Requirements -->
+                        <div class="cyber-glass-light rounded-xl p-4 border border-matrix-green/30">
+                            <div class="flex items-center gap-2 mb-2">
+                                <i class="fas fa-camera text-matrix-green"></i>
+                                <h4 class="font-bold text-sm text-white">QUANTUM PROTOCOL REQUIREMENTS</h4>
+                            </div>
+                            <p class="text-sm text-gray-300">${task.requirements}</p>
+                            <p class="text-xs text-matrix-green mt-2"><i class="fas fa-info-circle mr-1"></i> Ensure neural username is visible in quantum proof</p>
+                        </div>
+                        
+                        <!-- Quantum Image Upload -->
+                        <div>
+                            <h4 class="font-bold text-sm text-white mb-3 font-orbitron">UPLOAD QUANTUM SCREENSHOT</h4>
+                            <div class="image-upload-container">
+                                <input type="file" id="proofImageInput" accept="image/*" class="hidden">
+                                <div id="imageUploadArea" class="border-2 border-dashed border-white/20 rounded-2xl p-10 text-center cursor-pointer hover:border-cyber-blue/50 transition-colors bg-black/20">
+                                    <div class="mb-4">
+                                        <i class="fas fa-cloud-upload-alt text-4xl text-gray-500"></i>
+                                    </div>
+                                    <p class="text-sm text-gray-300 mb-1">CLICK TO UPLOAD QUANTUM PROOF</p>
+                                    <p class="text-xs text-gray-500">PNG, JPG up to 5MB</p>
+                                </div>
+                                <div id="imagePreview" class="hidden mt-4">
+                                    <div class="cyber-glass-light rounded-xl p-4">
+                                        <div class="flex items-center justify-between mb-3">
+                                            <span class="text-sm text-gray-300 font-orbitron">QUANTUM PREVIEW</span>
+                                            <button id="removeImageBtn" class="text-hologram-pink hover:text-red-400">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                        <img id="previewImage" src="" alt="Quantum Proof" class="w-full rounded-lg max-h-72 object-contain border border-cyber-blue/30">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Neural Notes -->
+                        <div>
+                            <h4 class="font-bold text-sm text-white mb-3 font-orbitron">NEURAL NOTES (OPTIONAL)</h4>
+                            <textarea id="proofNotes" placeholder="Add quantum details about your submission..." class="cyber-input w-full p-4" rows="3"></textarea>
+                        </div>
+                        
+                        <!-- Submission Protocol -->
+                        <div class="cyber-glass-light rounded-xl p-4">
+                            <div class="flex items-center gap-2 mb-2">
+                                <i class="fas fa-info-circle text-gray-400"></i>
+                                <h4 class="font-bold text-sm text-gray-300 font-orbitron">QUANTUM SUBMISSION PROTOCOL</h4>
+                            </div>
+                            <ul class="text-xs text-gray-500 space-y-1 pl-5">
+                                <li class="list-disc">Quantum proof will be reviewed within 24 neural hours</li>
+                                <li class="list-disc">Reward will transfer to your quantum wallet after approval</li>
+                                <li class="list-disc">Incomplete or false submissions will be rejected</li>
+                                <li class="list-disc">All submissions are encrypted with quantum security</li>
+                            </ul>
+                        </div>
+                        
+                        <!-- Quantum Actions -->
+                        <div class="space-y-3 pt-4">
+                            <button id="submitQuantumProofBtn" class="w-full cyber-btn py-4 text-lg">
+                                <i class="fas fa-check-circle mr-2"></i>
+                                SUBMIT QUANTUM PROOF FOR REVIEW
+                            </button>
+                            
+                            <button id="goBackToBriefingBtn" class="w-full cyber-glass-light text-gray-300 font-medium py-3 rounded-xl hover:bg-white/10 transition-colors">
+                                <i class="fas fa-arrow-left mr-2"></i>
+                                RETURN TO QUANTUM BRIEFING
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Show modal
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            
+            // Add event listeners
+            document.getElementById('closeProofModal').addEventListener('click', closeTaskProofModal);
+            document.getElementById('goBackToBriefingBtn').addEventListener('click', function() {
+                closeTaskProofModal();
+                setTimeout(() => {
+                    openTaskInstructionModal(task);
+                }, 300);
+            });
+            
+            // Quantum image upload functionality
+            const imageUploadArea = document.getElementById('imageUploadArea');
+            const proofImageInput = document.getElementById('proofImageInput');
+            const imagePreview = document.getElementById('imagePreview');
+            const previewImage = document.getElementById('previewImage');
+            const removeImageBtn = document.getElementById('removeImageBtn');
+            
+            imageUploadArea.addEventListener('click', () => proofImageInput.click());
+            
+            proofImageInput.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    if (file.size > 5 * 1024 * 1024) {
+                        showNotification('Quantum file must be less than 5MB', 'error', 'System Alert');
+                        return;
+                    }
+                    
+                    const reader = new FileReader();
+                    reader.onload = function(event) {
+                        appData.proofImage = event.target.result;
+                        previewImage.src = appData.proofImage;
+                        imagePreview.classList.remove('hidden');
+                        imageUploadArea.classList.add('hidden');
+                        showNotification('Quantum proof uploaded successfully', 'success', 'System');
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+            
+            removeImageBtn.addEventListener('click', function() {
+                appData.proofImage = null;
+                proofImageInput.value = '';
+                imagePreview.classList.add('hidden');
+                imageUploadArea.classList.remove('hidden');
+            });
+            
+            // Submit quantum proof
+            document.getElementById('submitQuantumProofBtn').addEventListener('click', function() {
+                const proofNotes = document.getElementById('proofNotes').value;
+                appData.proofText = proofNotes;
+                
+                if (!appData.proofImage) {
+                    showNotification('Quantum proof required for submission', 'error', 'Protocol Violation');
+                    return;
+                }
+                
+                // Disable button and show quantum processing
+                const submitBtn = this;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> PROCESSING QUANTUM PROOF...';
+                submitBtn.disabled = true;
+                
+                // Simulate quantum submission process
+                setTimeout(() => {
+                    submitTaskProof(task);
+                    closeTaskProofModal();
+                    submitBtn.innerHTML = '<i class="fas fa-check-circle mr-2"></i>SUBMIT QUANTUM PROOF FOR REVIEW';
+                    submitBtn.disabled = false;
+                }, 2000);
+            });
+        }
+
+        // Submit task proof
+        function submitTaskProof(task) {
+            if (!appData.proofImage) return;
+            
+            // Update quantum balance
+            appData.balance.pending_balance += task.reward;
+            updateUI();
+            
+            // Show quantum success notification
+            showNotification(`Quantum proof submitted! $${task.reward.toFixed(2)} added to pending balance.`, 'success', 'Mission Complete');
+            
+            // Log quantum submission
+            console.log('Quantum mission proof submitted:', {
+                missionId: task.id,
+                missionTitle: task.title,
+                quantumReward: task.reward,
+                proofStatus: 'QUANTUM_UPLOAD_COMPLETE',
+                timestamp: new Date().toISOString()
+            });
+            
+            // Reset quantum data
+            appData.proofImage = null;
+            appData.proofText = '';
+        }
+
+        // Close task instruction modal
+        function closeTaskInstructionModal() {
+            const modal = document.getElementById('taskInstructionModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Close task proof modal
+        function closeTaskProofModal() {
+            const modal = document.getElementById('taskProofModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Switch between tabs
+        function switchTab(tabName) {
+            appData.activeTab = tabName;
+            
+            // Hide all tabs
+            const tabs = ['homeTab', 'tasksTab', 'profileTab', 'referralsTab', 'withdrawTab'];
+            tabs.forEach(tabId => {
+                document.getElementById(tabId).classList.add('hidden');
+            });
+            
+            // Show active tab
+            document.getElementById(`${tabName}Tab`).classList.remove('hidden');
+            
+            // Update nav buttons
+            navButtons.forEach(button => {
+                const buttonTab = button.getAttribute('data-tab');
+                if (buttonTab === tabName) {
+                    button.classList.remove('text-gray-400');
+                    button.classList.add('text-cyber-blue');
+                } else {
+                    button.classList.remove('text-cyber-blue');
+                    button.classList.add('text-gray-400');
+                }
+            });
+        }
+
+        // Switch category in tasks tab
+        function switchCategory(category) {
+            appData.activeCategory = category;
+            
+            // Update category buttons
+            categoryButtons.forEach(button => {
+                const buttonCategory = button.getAttribute('data-category');
+                if (buttonCategory === category) {
+                    button.classList.remove('cyber-glass-light', 'text-gray-300');
+                    button.classList.add('bg-gradient-to-r', 'from-cyber-blue', 'to-neon-purple', 'text-white', 'shadow-lg');
+                } else {
+                    button.classList.remove('bg-gradient-to-r', 'from-cyber-blue', 'to-neon-purple', 'text-white', 'shadow-lg');
+                    button.classList.add('cyber-glass-light', 'text-gray-300');
+                }
+            });
+            
+            // Re-render tasks grid
+            renderTasksGrid();
+        }
+
+        // Change withdrawal method
+        function changeWithdrawalMethod(method) {
+            // Update method buttons
+            withdrawMethods.forEach(button => {
+                const buttonMethod = button.getAttribute('data-method');
+                if (buttonMethod === method) {
+                    button.classList.remove('cyber-glass-light', 'text-gray-300');
+                    button.classList.add('bg-gradient-to-r', 'from-cyber-blue', 'to-neon-purple', 'border-cyber-blue', 'text-white', 'shadow-lg');
+                } else {
+                    button.classList.remove('bg-gradient-to-r', 'from-cyber-blue', 'to-neon-purple', 'border-cyber-blue', 'text-white', 'shadow-lg');
+                    button.classList.add('cyber-glass-light', 'text-gray-300');
+                }
+            });
+            
+            // Update form based on selected method
+            const methodInfo = appData.withdrawalMethods[method];
+            document.getElementById('minAmount').textContent = `Quantum Min: $${methodInfo.min.toFixed(2)}`;
+            document.getElementById('accountLabel').textContent = methodInfo.placeholder;
+            document.getElementById('accountInfo').placeholder = `e.g. ${methodInfo.example}`;
+        }
+
+        // Copy to clipboard
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                // Success handled by caller
+            }).catch(err => {
+                console.error('Quantum copy failed: ', err);
+            });
+        }
+
+        // Show quantum notification
+        function showNotification(message, type = 'info', subtext = 'System') {
+            const toast = document.getElementById('notificationToast');
+            const icon = document.getElementById('notificationIcon');
+            const messageElement = document.getElementById('notificationMessage');
+            const subtextElement = document.getElementById('notificationSubtext');
+            
+            // Set icon based on type
+            switch(type) {
+                case 'success':
+                    icon.className = 'w-10 h-10 rounded-full bg-gradient-to-r from-matrix-green to-cyan-500 flex items-center justify-center';
+                    icon.innerHTML = '<i class="fas fa-check text-white"></i>';
+                    break;
+                case 'error':
+                    icon.className = 'w-10 h-10 rounded-full bg-gradient-to-r from-hologram-pink to-red-500 flex items-center justify-center';
+                    icon.innerHTML = '<i class="fas fa-exclamation text-white"></i>';
+                    break;
+                case 'warning':
+                    icon.className = 'w-10 h-10 rounded-full bg-gradient-to-r from-yellow-500 to-amber-500 flex items-center justify-center';
+                    icon.innerHTML = '<i class="fas fa-exclamation-triangle text-white"></i>';
+                    break;
+                default:
+                    icon.className = 'w-10 h-10 rounded-full bg-gradient-to-r from-cyber-blue to-neon-purple flex items-center justify-center';
+                    icon.innerHTML = '<i class="fas fa-info-circle text-white"></i>';
+            }
+            
+            // Set message
+            messageElement.textContent = message;
+            subtextElement.textContent = subtext;
+            
+            // Show toast
+            toast.classList.remove('hidden');
+            
+            // Remove previous transform
+            setTimeout(() => {
+                toast.querySelector('.transform').classList.remove('translate-x-full');
+            }, 10);
+            
+            // Auto-hide after 5 seconds
+            setTimeout(() => {
+                hideNotification();
+            }, 5000);
+        }
+
+        // Hide notification
+        function hideNotification() {
+            const toast = document.getElementById('notificationToast');
+            toast.querySelector('.transform').classList.add('translate-x-full');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 300);
+        }
+
+        // Handle quantum withdrawal
+        function handleWithdrawal() {
+            const amount = parseFloat(withdrawAmount.value);
+            const method = document.querySelector('.withdraw-method.bg-gradient-to-r').getAttribute('data-method');
+            const account = accountInfo.value.trim();
+            
+            // Quantum validation
+            if (!amount || amount <= 0) {
+                showWithdrawMessage('Enter valid quantum amount.', 'error');
+                return;
+            }
+            
+            const minAmount = appData.withdrawalMethods[method].min;
+            if (amount < minAmount) {
+                showWithdrawMessage(`Minimum quantum transfer is $${minAmount.toFixed(2)}.`, 'error');
+                return;
+            }
+            
+            if (amount > appData.balance.balance) {
+                showWithdrawMessage('Insufficient quantum balance.', 'error');
+                return;
+            }
+            
+            if (!account) {
+                showWithdrawMessage('Enter your quantum address.', 'error');
+                return;
+            }
+            
+            // Process quantum transfer
+            appData.balance.balance -= amount;
+            updateUI();
+            
+            // Reset quantum form
+            withdrawAmount.value = '';
+            accountInfo.value = '';
+            
+            // Show quantum success
+            showWithdrawMessage(`Quantum transfer of $${amount.toFixed(2)} initiated!`, 'success');
+            showNotification('Quantum transfer processing. Estimated completion: 24 neural hours.', 'success', 'System');
+            
+            // Log quantum transfer
+            console.log('Quantum withdrawal initiated:', {
+                quantumAmount: amount,
+                quantumChannel: method,
+                quantumAddress: account,
+                quantumTimestamp: new Date().toISOString()
+            });
+        }
+
+        // Show withdrawal message
+        function showWithdrawMessage(message, type = 'error') {
+            withdrawMessage.textContent = message;
+            withdrawMessage.className = `p-3 rounded-lg text-sm ${type === 'success' ? 'bg-matrix-green/10 text-matrix-green' : 'bg-hologram-pink/10 text-hologram-pink'}`;
+            withdrawMessage.classList.remove('hidden');
+            
+            // Hide after 5 seconds if success
+            if (type === 'success') {
+                setTimeout(() => {
+                    withdrawMessage.classList.add('hidden');
+                }, 5000);
+            }
+        }
+
+        // Set up event listeners
+        function setupEventListeners() {
+            // Navigation buttons
+            navButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const tab = this.getAttribute('data-tab');
+                    switchTab(tab);
+                });
+            });
+            
+            // Category filter buttons
+            categoryButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const category = this.getAttribute('data-category');
+                    switchCategory(category);
+                });
+            });
+            
+            // Withdrawal method buttons
+            withdrawMethods.forEach(button => {
+                button.addEventListener('click', function() {
+                    const method = this.getAttribute('data-method');
+                    changeWithdrawalMethod(method);
+                });
+            });
+            
+            // Copy referral link button
+            copyReferralBtn.addEventListener('click', function() {
+                const referralLink = document.getElementById('referralLink').textContent;
+                copyToClipboard(referralLink);
+                
+                // Update button to show quantum success
+                const originalHTML = this.innerHTML;
+                this.innerHTML = '<i class="fas fa-check mr-2"></i><span>QUANTUM COPIED!</span>';
+                this.classList.add('bg-gradient-to-r', 'from-matrix-green', 'to-cyan-500');
+                
+                showNotification('Quantum link copied to neural buffer', 'success', 'System');
+                
+                // Reset button after 2 seconds
+                setTimeout(() => {
+                    this.innerHTML = originalHTML;
+                    this.classList.remove('bg-gradient-to-r', 'from-matrix-green', 'to-cyan-500');
+                    this.classList.add('cyber-btn');
+                }, 2000);
+            });
+            
+            // Withdrawal button
+            withdrawButton.addEventListener('click', handleWithdrawal);
+            
+            // Withdrawal amount validation
+            withdrawAmount.addEventListener('input', function() {
+                const amount = parseFloat(this.value) || 0;
+                const method = document.querySelector('.withdraw-method.bg-gradient-to-r')?.getAttribute('data-method') || 'zaad';
+                const min = appData.withdrawalMethods[method]?.min || 5;
+                
+                // Update quantum max
+                document.getElementById('maxAmount').textContent = `Quantum Max: $${appData.balance.balance.toFixed(2)}`;
+                
+                // Quantum validation styling
+                if (amount > appData.balance.balance) {
+                    document.getElementById('maxAmount').classList.remove('text-matrix-green');
+                    document.getElementById('maxAmount').classList.add('text-hologram-pink', 'font-bold');
+                } else {
+                    document.getElementById('maxAmount').classList.remove('text-hologram-pink', 'font-bold');
+                    document.getElementById('maxAmount').classList.add('text-matrix-green');
+                }
+                
+                // Hide quantum messages
+                withdrawMessage.classList.add('hidden');
+            });
+            
+            // Close notification button
+            document.getElementById('closeNotification').addEventListener('click', hideNotification);
+            
+            // Close modals when clicking outside
+            const modals = ['taskInstructionModal', 'taskProofModal'];
+            modals.forEach(modalId => {
+                const modal = document.getElementById(modalId);
+                modal.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        if (modalId === 'taskInstructionModal') {
+                            closeTaskInstructionModal();
+                        } else if (modalId === 'taskProofModal') {
+                            closeTaskProofModal();
+                        }
+                    }
+                });
+            });
+            
+            // Close modals with Escape key
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    closeTaskInstructionModal();
+                    closeTaskProofModal();
+                }
+            });
+            
+            // Initialize quantum withdrawal method
+            changeWithdrawalMethod('zaad');
+        }
+    </script>
+</body>
+</html>
